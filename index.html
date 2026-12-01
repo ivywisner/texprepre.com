@@ -446,13 +446,13 @@
     .ach .ck{position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:#22C55E;color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center;transform:scale(0)}
     .ach.lit .ck{transform:scale(1)}
     /* the reward beat: On Fire unlocks last */
-    .is-playing .ach.unlock{animation:rise .35s ease var(--d) forwards,unlock .5s cubic-bezier(.3,1.5,.4,1) 3.9s forwards}
+    .is-playing .ach.unlock{animation:rise .35s ease var(--d) forwards,unlock .5s cubic-bezier(.3,1.5,.4,1) 3.5s forwards}
     @keyframes unlock{to{border-color:#FFD166;transform:translateY(0) scale(1.04);opacity:1}}
-    .is-playing .ach.unlock .e{animation:lightUp .4s ease 3.9s forwards}
+    .is-playing .ach.unlock .e{animation:lightUp .4s ease 3.5s forwards}
     @keyframes lightUp{to{opacity:1;filter:none}}
-    .is-playing .ach.unlock .t{animation:toWhite .4s ease 3.9s forwards}
+    .is-playing .ach.unlock .t{animation:toWhite .4s ease 3.5s forwards}
     @keyframes toWhite{to{color:#fff}}
-    .is-playing .ach.unlock .ck{animation:pop .4s cubic-bezier(.3,1.6,.4,1) 4.1s forwards}
+    .is-playing .ach.unlock .ck{animation:pop .4s cubic-bezier(.3,1.6,.4,1) 3.7s forwards}
     @media (max-width:760px){.prog-split{grid-template-columns:1fr;gap:32px}.prog-wrap{order:-1;justify-content:center;padding:40px 0 70px;margin:0 -32px}.prog-copy p{max-width:none}}
     @media (prefers-reduced-motion:reduce){.prog-phone,.prog-phone.is-playing{animation:none;opacity:1;transform:none}.prog-phone *{animation-duration:.01ms!important;animation-delay:0s!important}}
 
