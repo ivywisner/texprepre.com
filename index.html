@@ -305,6 +305,79 @@
     html.is-final .is-playing,html.is-final .is-playing *{animation-duration:0s!important;animation-delay:0s!important}
     @media (prefers-reduced-motion:reduce){.is-playing *{animation-duration:.01ms!important;animation-delay:0s!important}}
 
+    /* ── Test Day (full-length timed practice exam, no phone) ── */
+    #testday{padding-top:24px;overflow-x:clip}
+    .td-console{position:relative;padding:12px 0 8px;display:grid;grid-template-columns:210px 1fr 230px;gap:44px;align-items:center}
+    .td-label{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px}
+    /* clock */
+    .td-clock{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+    .td-ring{position:relative;width:150px;height:150px}
+    .td-ring svg{transform:rotate(-90deg)}
+    .td-ring circle{fill:none;stroke-width:7}
+    .td-ring .tr{stroke:rgba(255,255,255,.08)}
+    .td-ring .fl{stroke:#4AADDE;stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:0}
+    .is-playing .td-ring .fl{animation:tdDrain 2.6s linear .1s forwards}
+    @keyframes tdDrain{to{stroke-dashoffset:319}}   /* 4:00:00 → 0:52:31 ≈ 22% left */
+    .td-time{position:absolute;inset:0;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:27px;font-weight:900;letter-spacing:-.5px}
+    .td-sub{margin-top:12px;font-size:12px;color:rgba(255,255,255,.55)}
+    .td-sub b{color:#fff;font-weight:700}
+    /* sheet */
+    .td-sheet{display:grid;grid-template-columns:repeat(15,1fr);gap:5px}
+    .td-sheet i{display:block;aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.07);transition:background .18s ease}
+    .td-sheet i.on{background:#F0A020}
+    .td-sheet i.fl{background:#F0557A}
+    .td-legend{display:flex;gap:16px;margin-top:12px;font-size:11px;color:rgba(255,255,255,.55)}
+    .td-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+    /* verdict */
+    .td-verdict{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .td-score{position:relative;width:132px;height:132px}
+    .td-score svg{transform:rotate(-90deg)}
+    .td-score circle{fill:none;stroke-width:8}
+    .td-score .tr{stroke:rgba(255,255,255,.08)}
+    .td-score .fl{stroke:#FFD166;stroke-linecap:round;stroke-dasharray:364;stroke-dashoffset:364;transition:stroke .2s ease}
+    .is-playing .td-score .fl{animation:tdScore .9s cubic-bezier(.2,.7,.2,1) 2.8s forwards}
+    @keyframes tdScore{to{stroke-dashoffset:25.5}}   /* 93% */
+    .td-score .pm{stroke:rgba(255,255,255,.4);stroke-width:2}
+    .td-pct{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;color:#FFD166;letter-spacing:-1px;transition:color .2s ease}
+    .td-pass{position:relative;overflow:hidden;margin-top:12px;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;padding:9px 18px;border-radius:999px;
+      background:#F0557A;
+      color:#fff;
+      border:1px solid rgba(255,255,255,.35);
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+      transform:scale(0);opacity:0}
+    .td-pass::after{content:'';position:absolute;top:-40%;bottom:-40%;left:-60%;width:26%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);transform:skewX(-20deg);opacity:0}
+    .is-playing .td-pass::after{animation:tdSheen 1.1s ease-in-out 4.35s forwards}
+    @keyframes tdSheen{0%{left:-60%;opacity:1}100%{left:130%;opacity:1}}
+    .is-playing .td-pass{animation:tdPop .55s cubic-bezier(.3,1.6,.4,1) 3.75s forwards}
+    @keyframes tdPop{to{transform:scale(1);opacity:1}}
+    .td-stats{margin-top:14px;font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.7;opacity:0}
+    .td-stats b{color:#fff;font-weight:700}
+    .is-playing .td-stats{animation:appear .4s ease 4.1s forwards}
+    /* confetti: the app's own celebration, kept small */
+    .td-confetti{position:absolute;inset:-40px;pointer-events:none;overflow:visible;z-index:2}
+    .td-confetti i{position:absolute;left:var(--x);top:var(--y);width:7px;height:11px;border-radius:2px;opacity:0;transform:translate(0,0) rotate(0)}
+    .td-confetti.done i,.td-confetti.done i::before{animation:none!important;opacity:0}
+    .td-confetti i.sq{width:7px;height:7px;border-radius:50%}
+    .td-confetti i.strip{width:4px;height:14px}
+    .td-confetti i::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--c)}
+    .is-playing .td-confetti i{animation:tdFly 2.6s cubic-bezier(.08,.82,.3,1) var(--d) forwards}
+    .is-playing .td-confetti i::before{animation:tdFlutter .55s ease-in-out var(--d) infinite alternate}
+    @keyframes tdFly{
+      0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}
+      26%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));animation-timing-function:cubic-bezier(.4,0,.8,.6)}
+      80%{opacity:1}
+      100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(1) rotate(calc(var(--r) * 1.6))}
+    }
+    @keyframes tdFlutter{from{transform:translateX(-5px) rotateY(0)}to{transform:translateX(5px) rotateY(180deg)}}
+    @media (max-width:860px){
+      .td-console{grid-template-columns:1fr;gap:34px;padding:8px 0}
+      .td-clock{align-items:center}
+      .td-sheet{gap:4px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .td-console *{animation-duration:.01ms!important;animation-delay:0s!important}
+    }
+
     /* ── Progress phone (mirror of the features phone) ── */
     .prog-split{display:grid;grid-template-columns:1fr 390px;gap:36px;align-items:center}
     .prog-copy .section-label{margin-bottom:10px}
@@ -1198,6 +1271,38 @@
     </div>
   </section>
 
+  <!-- Test Day console -->
+  <section id="testday">
+    <div class="section-label">Simulate Test Day</div>
+    <h2>125 Questions. Four Hours. <span>The Real Thing.</span></h2>
+    <p>The full-length timed practice exam runs the exact TREC format: 125 questions against a 4-hour clock, flags for the ones you want to revisit, and a verdict at the end. By the time you sit the real exam, it's a rerun.</p>
+    <div class="td-console" data-testday>
+      <div class="td-clock">
+        <div class="td-label">Time remaining</div>
+        <div class="td-ring">
+          <svg width="150" height="150" viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="65"/><circle class="fl" cx="75" cy="75" r="65"/></svg>
+          <div class="td-time" data-clock>4:00:00</div>
+        </div>
+        <div class="td-sub">Full-length timed exam · <b>125 questions</b></div>
+      </div>
+      <div class="td-sheetwrap">
+        <div class="td-label">Answer sheet</div>
+        <div class="td-sheet" data-sheet></div>
+        <div class="td-legend"><span><i style="background:#F0A020"></i>Answered</span><span><i style="background:#F0557A"></i>Flagged for review</span></div>
+      </div>
+      <div class="td-verdict">
+        <div class="td-label">Result</div>
+        <div class="td-score">
+          <svg width="132" height="132" viewBox="0 0 132 132"><circle class="tr" cx="66" cy="66" r="58"/><circle class="fl" cx="66" cy="66" r="58"/><line class="pm" x1="66" y1="4" x2="66" y2="14" transform="rotate(342 66 66)"/></svg>
+          <div class="td-pct" data-score="93">0%</div>
+        </div>
+        <div class="td-pass">✓ PASSED</div>
+        <div class="td-stats">Questions answered <b>125 / 125</b><br>Time used <b>3:07:29</b></div>
+      </div>
+      <div class="td-confetti" data-confetti></div>
+    </div>
+  </section>
+
   <!-- Progress phone -->
   <section id="progress-demo">
     <div class="prog-split">
@@ -1674,6 +1779,69 @@
   phone.addEventListener('click', function(){
     phone.classList.remove('is-playing'); area.classList.remove('is-playing'); void phone.offsetWidth; play();
   });
+})();
+</script>
+  <script>
+(function(){
+  var box = document.querySelector('[data-testday]'); if(!box) return;
+  var sheet = box.querySelector('[data-sheet]'), clock = box.querySelector('[data-clock]'), score = box.querySelector('[data-score]'), conf = box.querySelector('[data-confetti]');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = 125, FLAGS = [19, 58, 101];
+  var cells = [];
+  for (var i = 0; i < N; i++) { var c = document.createElement('i'); sheet.appendChild(c); cells.push(c); }
+  // confetti pieces, seeded once so every replay matches
+  var colors = ['#F0A020','#F0557A','#9B6FDB','#4ADE80','#60A5FA','#FFD166'];
+  var rnd = 7;
+  function r(){ rnd = (rnd * 9301 + 49297) % 233280; return rnd / 233280; }
+  for (var k = 0; k < 150; k++) {
+    var p = document.createElement('i'); if (k % 3 === 0) p.className = 'sq'; else if (k % 5 === 0) p.className = 'strip';
+    p.dataset.ang = r() * Math.PI * 2; p.dataset.reach = 0.45 + r() * 0.7; p.dataset.drift = Math.round(r() * 160 - 80);
+    p.style.setProperty('--x', '50%'); p.style.setProperty('--y', '50%');
+    p.style.setProperty('--r', Math.round(r() * 900 - 450) + 'deg'); p.style.setProperty('--c', colors[k % colors.length]);
+    p.style.setProperty('--d', (3.75 + r() * 0.12) + 's');
+    conf.appendChild(p);
+  }
+  var timers = [];
+  function reset(){ timers.forEach(clearTimeout); timers = []; cells.forEach(function(c){ c.className = ''; }); clock.textContent = '4:00:00'; score.textContent = '0%'; score.style.color = ''; var rg = box.querySelector('.td-score .fl'); if (rg) rg.style.stroke = ''; }
+  function fmt(sec){ var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60; return h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
+  function aimConfetti(){
+    var W = box.offsetWidth / 2, H = box.offsetHeight / 2;
+    conf.querySelectorAll('i').forEach(function(p){
+      var a = +p.dataset.ang, k = +p.dataset.reach, drift = +p.dataset.drift;
+      var dx = Math.cos(a) * W * k * 1.15, dy = Math.sin(a) * H * k * 0.9 - 30;   // burst: wide, slightly upward
+      p.style.setProperty('--dx', Math.round(dx) + 'px');
+      p.style.setProperty('--dy', Math.round(dy) + 'px');
+      p.style.setProperty('--fx', Math.round(dx + drift) + 'px');                   // fall: drift sideways
+      p.style.setProperty('--fy', Math.round(dy + H * 0.9 + 160) + 'px');            // and well past the bottom
+    });
+  }
+  function play(){
+    reset(); conf.classList.remove('done'); aimConfetti(); void box.offsetWidth; box.classList.add('is-playing');
+    timers.push(setTimeout(function(){ conf.classList.add('done'); }, 6800));
+    if (reduce) { cells.forEach(function(c,i){ c.className = FLAGS.indexOf(i) >= 0 ? 'fl' : 'on'; }); clock.textContent = '0:52:31'; score.textContent = '93%'; score.style.color = '#22C55E'; box.querySelector('.td-score .fl').style.stroke = '#22C55E'; return; }
+    var DUR = 2600, start = null, from = 14400, to = 3151;
+    cells.forEach(function(c, i){ timers.push(setTimeout(function(){ c.className = FLAGS.indexOf(i) >= 0 ? 'fl' : 'on'; }, 100 + i * (DUR / N))); });
+    var id = setInterval(function(){
+      if (!start) start = performance.now();
+      var p = Math.min((performance.now() - start) / DUR, 1);
+      clock.textContent = fmt(Math.round(from - (from - to) * p));
+      if (p >= 1) clearInterval(id);
+    }, 33);
+    timers.push(setTimeout(function(){
+      var n = 0, steps = 900 / 16;
+      var ringEl = box.querySelector('.td-score .fl');
+      var sid = setInterval(function(){
+        n++; var q = Math.min(n/steps, 1); q = 1 - Math.pow(1-q, 3);
+        var v = Math.round(93 * q); score.textContent = v + '%';
+        var col = v === 0 ? '#FFD166' : v >= 70 ? '#22C55E' : v >= 60 ? '#F59E0B' : '#EF4444';
+        ringEl.style.stroke = col; score.style.color = col;
+        if (q >= 1) clearInterval(sid);
+      }, 16);
+    }, 2800));
+  }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { play(); io.unobserve(box); } }); }, {threshold: .35});
+  io.observe(box);
+  box.addEventListener('click', function(){ box.classList.remove('is-playing'); play(); });
 })();
 </script>
 </body>
