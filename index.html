@@ -7,8 +7,12 @@
   <meta name="description" content="Pass the Texas real estate salesperson exam on your first try. 1,900+ practice questions, free Texas real estate practice tests, flashcards & timed exams. Free to start." />
   <meta property="og:title" content="TexPrep RE — The Best Texas Real Estate Exam Prep App" />
   <meta property="og:description" content="1,900+ Texas TREC practice questions, flashcards & timed exams. Built specifically for the TX real estate salesperson exam." />
-  <meta property="og:image" content="https://texprepre.com/icon.png" />
-  <link rel="icon" href="icon.png" />
+  <meta property="og:image" content="https://texprepre.com/texprep-re-texas-real-estate-exam-prep-app.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TexPrep RE – Texas Real Estate Exam Prep app" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="canonical" href="https://texprepre.com/" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-60ED8LHQGK"></script>
@@ -87,27 +91,29 @@
 
     /* ── Hero ── */
     .hero {
-      background: linear-gradient(135deg, #3A1068, #8030A0, #D06090, #F0A020);
-      padding: 80px 32px 100px;
-      text-align: center;
+      background: linear-gradient(135deg, #2F0C58 0%, #6E2894 36%, #C25A8C 70%, #E8A838 100%);
+      padding: 72px 32px 84px;
       position: relative;
       overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
     }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(15,12,41,0.30);
+    .hero-content {
+      position: relative; z-index: 1; max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
-    .hero-tex {
-      width: 140px;
-      height: 140px;
-      margin-bottom: 24px;
-      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35));
-      border-radius: 50%;
-      background: rgba(255,255,255,0.90);
-      padding: 6px;
+    .hero-text { text-align: left; }
+    .hero-tile {
+      width: 280px; height: 280px; border-radius: 62px; overflow: hidden; justify-self: end;
+      box-shadow: 0 14px 28px rgba(15,12,41,0.28);
+    }
+    .hero-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 760px) {
+      .hero { padding: 56px 24px 64px; }
+      .hero-content { grid-template-columns: 1fr; gap: 32px; justify-items: center; }
+      .hero-text { text-align: center; order: 2; }
+      .hero-tile { order: 1; width: 168px; height: 168px; border-radius: 38px; justify-self: center; }
+      .hero p { }
+      .hero-btns { }
     }
     .hero h1 {
       font-size: clamp(32px, 6vw, 52px);
@@ -226,34 +232,156 @@
       margin-bottom: 48px;
     }
 
-    /* ── Features grid ── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+    /* ── Features: phone + list ── */
+    .feat-split{display:grid;grid-template-columns:390px 1fr;gap:36px;align-items:center}
+    @media (max-width:760px){.feat-split{grid-template-columns:1fr;gap:32px}.feat-phone-wrap{justify-content:center;padding:40px 0 70px;margin:0 -32px}}
+
+    /* ── phone prop ── */
+    .feat-phone-wrap{position:relative;display:flex;justify-content:center;perspective:1400px;overflow:hidden;padding:56px 18px 90px}
+    .feat-phone-wrap::before{content:'';position:absolute;left:50%;bottom:34px;width:240px;height:36px;transform:translateX(-50%) scaleX(.6);border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);opacity:0;filter:blur(6px)}
+    .feat-phone-wrap.is-playing::before{animation:ground 1.2s cubic-bezier(.16,.84,.28,1) forwards}
+    @keyframes ground{to{opacity:1;transform:translateX(-50%) scaleX(1)}}
+    .feat-phone{
+    flex:none;width:300px;height:600px;border-radius:40px;position:relative;overflow:hidden;
+    background:#1C2030;border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px #0b0a1a,0 0 0 7px rgba(255,255,255,.08);
+    transform:translateY(420px) scale(.55) rotateY(-540deg) rotateZ(-14deg);opacity:0;
+    font-size:12px;
     }
-    .feature-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 16px;
-      padding: 24px;
-      transition: transform 0.15s, border-color 0.15s;
+    .feat-phone.is-playing{animation:riseSpin 1.2s cubic-bezier(.16,.84,.28,1) forwards,appear .3s ease-out forwards}
+    @keyframes riseSpin{
+    from{transform:translateY(420px) scale(.55) rotateY(-540deg) rotateZ(-14deg) rotateX(2deg)}
+    to{transform:translateY(0) scale(1) rotateY(0) rotateZ(-2.5deg) rotateX(0)}
     }
-    .feature-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(224,80,138,0.35);
+    @keyframes appear{to{opacity:1}}
+    .feat-ph-top h4,.feat-ph-top small,.feat-chip,.feat-stem{opacity:0;transform:translateY(4px)}
+    .is-playing .feat-ph-top h4,.is-playing .feat-ph-top small,.is-playing .feat-chip,.is-playing .feat-stem{animation:rise .3s ease .9s forwards}
+    @media (prefers-reduced-motion:reduce){.feat-phone,.feat-phone.is-playing{animation:none;opacity:1;transform:none}}
+    .feat-phone::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
+    background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 22%,rgba(255,255,255,0) 38%)}
+    .feat-ph-top{
+    height:128px;padding:0 18px 18px;display:flex;flex-direction:column;justify-content:flex-end;
+    background:linear-gradient(100deg,#3A1068 0%,#5A1E88 22%,#8030A0 45%,#D06090 70%,#E88A50 86%,#E8A838 100%);
     }
-    .feature-icon { font-size: 32px; margin-bottom: 14px; }
-    .feature-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .feature-desc {
-      font-size: 14px;
-      color: rgba(255,255,255,0.60);
-      line-height: 1.6;
-    }
+    .feat-ph-top h4{font-size:28px;font-weight:900;letter-spacing:-.4px;line-height:1.02;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+    .feat-ph-top small{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.92);margin-top:5px;white-space:nowrap}
+    .feat-ph-body{padding:18px 14px 0}
+    .feat-chiprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .feat-streak{position:absolute;top:113px;right:14px;height:30px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.2px;white-space:nowrap;
+    padding:0 13px;border-radius:999px;background:rgba(28,32,48,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,209,102,.75);box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:scale(.6)}
+    .is-playing .feat-streak{animation:pop .45s cubic-bezier(.3,1.6,.4,1) 2.0s forwards}
+    @keyframes pop{to{opacity:1;transform:scale(1)}}
+    .feat-chip{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:#E04F8A;border-radius:8px;padding:4px 9px}
+    .feat-stem{font-size:12.5px;font-weight:600;line-height:1.4;margin-bottom:12px;color:#fff}
+    .feat-opt{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:#262A3F;border:1px solid #2F3145;margin-bottom:7px;font-size:11.5px;color:rgba(255,255,255,.92);opacity:0;transform:translateY(5px)}
+    .feat-opt em{font-style:normal;width:20px;height:20px;border-radius:50%;background:#F3F4F6;color:#1C2030;font-size:9.5px;font-weight:800;display:grid;place-items:center;flex:none}
+    .is-playing .feat-opt{animation:rise .28s ease var(--d) forwards}
+    .is-playing .feat-opt.feat-correct{animation:rise .28s ease var(--d) forwards,pick .3s ease 1.9s forwards}
+    .is-playing .feat-opt.feat-correct em{animation:pickem .3s ease 1.9s forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+    @keyframes pick{to{background:#ECFDF5;border-color:#22C55C;color:#166534;font-weight:700}}
+    @keyframes pickem{to{background:#DCFCE7;color:#166534}}
+    .feat-explain{margin-top:10px;border-radius:11px;background:#262A3F;border-left:3px solid #22C55C;padding:10px 12px;opacity:0;transform:translateY(8px)}
+    .is-playing .feat-explain{animation:rise .35s ease 2.0s forwards}
+    .feat-explain b{display:block;font-size:11px;color:#4ADE80;margin-bottom:3px}
+    .feat-explain span{font-size:10.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+    .feat-next{position:absolute;left:14px;right:14px;bottom:18px;height:42px;border-radius:12px;background:#48ADDE;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#fff;opacity:0}
+    .is-playing .feat-next{animation:rise .3s ease 2.3s forwards}
+
+    /* ── quiet feature list ── */
+    .feat-list{list-style:none}
+    .feat-list li{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+    .feat-list li.visible{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.feat-list li{opacity:1;transform:none;transition:none}}
+    .feat-list li:first-child{border-top:none;padding-top:0}
+    .feat-badge{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+    .feat-badge svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .feat-b1{background:#9B6FDB}.feat-b2{background:#40C8CA}.feat-b3{background:#5CC84A}.feat-b4{background:#F1557A}.feat-b5{background:#E7B840}.feat-b6{background:#E77940}
+    .feat-title{font-size:15.5px;font-weight:800;margin-bottom:4px}
+    .feat-desc{font-size:13.5px;color:rgba(255,255,255,.60);line-height:1.55}
+
+    html.is-final .is-playing,html.is-final .is-playing *{animation-duration:0s!important;animation-delay:0s!important}
+    @media (prefers-reduced-motion:reduce){.is-playing *{animation-duration:.01ms!important;animation-delay:0s!important}}
+
+    /* ── Progress phone (mirror of the features phone) ── */
+    .prog-split{display:grid;grid-template-columns:1fr 390px;gap:36px;align-items:center}
+    .prog-copy .section-label{margin-bottom:10px}
+    .prog-copy h2{margin-bottom:14px}
+    .prog-copy p{font-size:17px;color:rgba(255,255,255,.65);line-height:1.7;max-width:420px;margin-bottom:26px}
+    .prog-copy .btn-secondary{font-size:15px;padding:12px 22px}
+    .prog-wrap{position:relative;display:flex;justify-content:center;perspective:1400px;overflow:hidden;padding:56px 18px 90px}
+    .prog-wrap::before{content:'';position:absolute;left:50%;bottom:34px;width:240px;height:36px;transform:translateX(-50%) scaleX(.6);border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);opacity:0;filter:blur(6px)}
+    .prog-wrap.is-playing::before{animation:ground 1.2s cubic-bezier(.16,.84,.28,1) forwards}
+    .prog-phone{flex:none;width:300px;height:600px;border-radius:40px;position:relative;overflow:hidden;background:#1C2030;border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px #0b0a1a,0 0 0 7px rgba(255,255,255,.08);
+      transform:translateY(420px) scale(.55) rotateY(540deg) rotateZ(14deg) rotateX(2deg);opacity:0;font-size:12px}
+    .prog-phone.is-playing{animation:progRise 1.2s cubic-bezier(.16,.84,.28,1) forwards,appear .3s ease-out forwards}
+    @keyframes progRise{from{transform:translateY(420px) scale(.55) rotateY(540deg) rotateZ(14deg) rotateX(2deg)}to{transform:translateY(0) scale(1) rotateY(0) rotateZ(2.5deg) rotateX(0)}}
+    .prog-phone::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(245deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 22%,rgba(255,255,255,0) 38%)}
+    .prog-top{height:128px;padding:0 18px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(100deg,#3A1068 0%,#5A1E88 22%,#8030A0 45%,#D06090 70%,#E88A50 86%,#E8A838 100%)}
+    .prog-top h4{font-size:28px;font-weight:900;letter-spacing:-.4px;line-height:1.02;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+    .prog-top small{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.92);margin-top:5px;white-space:nowrap}
+    .prog-pill{position:absolute;top:113px;right:14px;height:30px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;white-space:nowrap;
+      background:rgba(28,32,48,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,209,102,.75);
+      box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.2px}
+    .prog-pill b{color:#FFD166;margin-right:4px}
+    .prog-body{padding:20px 14px 0}
+    .prog-top h4,.prog-top small,.prog-pill,.acc-card,.trow,.ach-label,.ach{opacity:0;transform:translateY(8px)}
+    .is-playing .prog-top h4,.is-playing .prog-top small{animation:rise .3s ease 1.25s forwards}
+    .is-playing .prog-pill{animation:rise .3s ease 1.35s forwards}
+    /* accuracy card */
+    .acc-card{background:#262A3F;border:1px solid #2F3145;border-radius:14px;padding:12px 13px 13px;margin-bottom:12px}
+    .is-playing .acc-card{animation:rise .35s ease 1.4s forwards}
+    .acc-label{font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+    .acc-row{display:flex;align-items:baseline;gap:8px;margin-top:3px}
+    .acc-num{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.5px;color:#F59E0B;transition:color .25s}
+    .acc-num.good{color:#22C55E}
+    .acc-sub{font-size:10.5px;color:rgba(255,255,255,.55)}
+    .acc-track{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:12px}
+    .acc-fill{height:100%;width:0;border-radius:4px;background:#F59E0B}
+    .is-playing .acc-fill{animation:accFill 1.1s cubic-bezier(.2,.7,.2,1) 1.6s forwards}
+    @keyframes accFill{0%{width:0;background:#F59E0B}72%{background:#F59E0B}84%{background:#22C55E}100%{width:82%;background:#22C55E}}
+    .acc-tick{position:absolute;left:85%;top:-3px;width:2px;height:14px;border-radius:1px;background:#FFD166}
+    .acc-target{margin-top:5px;font-size:9px;font-weight:800;color:#FFD166;letter-spacing:.3px;padding-left:66%}
+    /* topic rows */
+    .trow{display:flex;align-items:center;gap:9px;background:#262A3F;border:1px solid #2F3145;border-radius:12px;padding:7px 10px;margin-bottom:6px}
+    .is-playing .trow{animation:rise .35s ease var(--d) forwards}
+    .ttile{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
+    .tinfo{flex:1;min-width:0}
+    .ttitle{font-size:11px;font-weight:700;line-height:1.1}
+    .ttrack{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+    .tfill{height:100%;width:0;border-radius:2px;background:var(--c)}
+    .is-playing .trow .tfill{animation:tFill .7s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .3s) forwards}
+    @keyframes tFill{to{width:var(--w)}}
+    .tchip{flex:none;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);opacity:0}
+    .is-playing .trow .tchip{animation:appear .3s ease calc(var(--d) + .9s) forwards}
+    /* achievements */
+    .ach-label{font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.55);margin:10px 0 7px}
+    .is-playing .ach-label{animation:rise .3s ease 3.05s forwards}
+    .ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .ach{position:relative;background:#262A3F;border:1px solid #2F3145;border-radius:12px;padding:9px 6px 8px;text-align:center}
+    .is-playing .ach{animation:rise .35s ease var(--d) forwards}
+    .ach .e{font-size:20px;line-height:1;display:block;opacity:.35;filter:grayscale(1)}
+    .ach .t{display:block;font-size:9px;font-weight:800;margin-top:6px;color:rgba(255,255,255,.45)}
+    .ach .d{display:block;font-size:7.5px;color:rgba(255,255,255,.35);margin-top:2px;line-height:1.2}
+    .ach.lit{border-color:#FFD166}
+    .ach.lit .e{opacity:1;filter:none}
+    .ach.lit .t{color:#fff}
+    .ach.lit .d{color:rgba(255,255,255,.6)}
+    .ach .ck{position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:#22C55E;color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center;transform:scale(0)}
+    .ach.lit .ck{transform:scale(1)}
+    /* the reward beat: On Fire unlocks last */
+    .is-playing .ach.unlock{animation:rise .35s ease var(--d) forwards,unlock .5s cubic-bezier(.3,1.5,.4,1) 3.9s forwards}
+    @keyframes unlock{to{border-color:#FFD166;transform:translateY(0) scale(1.04);opacity:1}}
+    .is-playing .ach.unlock .e{animation:lightUp .4s ease 3.9s forwards}
+    @keyframes lightUp{to{opacity:1;filter:none}}
+    .is-playing .ach.unlock .t{animation:toWhite .4s ease 3.9s forwards}
+    @keyframes toWhite{to{color:#fff}}
+    .is-playing .ach.unlock .ck{animation:pop .4s cubic-bezier(.3,1.6,.4,1) 4.1s forwards}
+    @media (max-width:760px){.prog-split{grid-template-columns:1fr;gap:32px}.prog-wrap{order:-1;justify-content:center;padding:40px 0 70px;margin:0 -32px}.prog-copy p{max-width:none}}
+    @media (prefers-reduced-motion:reduce){.prog-phone,.prog-phone.is-playing{animation:none;opacity:1;transform:none}.prog-phone *{animation-duration:.01ms!important;animation-delay:0s!important}}
 
     /* ── Reviews ── */
     .reviews-grid {
@@ -829,7 +957,36 @@
   "name": "TexPrep RE",
   "url": "https://texprepre.com/",
   "logo": "https://texprepre.com/icon.png",
+  "image": "https://texprepre.com/texprep-re-texas-real-estate-exam-prep-app.png",
+  "sameAs": ["https://apps.apple.com/us/app/texprep-re/id6770392741"],
   "description": "Free Texas real estate exam prep — study guides, a free practice quiz, and the TexPrep RE iOS app with 1,900+ TREC-specific practice questions."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "TexPrep RE",
+  "operatingSystem": "iOS",
+  "applicationCategory": "EducationalApplication",
+  "url": "https://texprepre.com/",
+  "installUrl": "https://apps.apple.com/us/app/texprep-re/id6770392741",
+  "image": [
+    "https://texprepre.com/icon.png",
+    "https://texprepre.com/texprep-re-texas-real-estate-exam-prep-app.png"
+  ],
+  "description": "Texas real estate exam prep app built for the TREC salesperson exam: 1,900+ Texas-specific practice questions, 70-question practice tests, full-length timed exams, flashcards with spaced repetition, and a personalized study plan.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free to start; one-time Pro and Premium upgrades available in-app."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TexPrep RE",
+    "url": "https://texprepre.com/"
+  }
 }
   </script>
   <script type="application/ld+json">
@@ -934,7 +1091,7 @@
   <!-- Nav -->
   <nav>
     <a class="nav-brand" href="/">
-      <img class="nav-icon" src="icon.png" alt="TexPrep RE" />
+      <img class="nav-icon" src="texprep-re-icon-72.png" alt="TexPrep RE" width="36" height="36" />
       <span class="nav-name">TexPrep <span>RE</span></span>
     </a>
     <div class="nav-links">
@@ -963,16 +1120,18 @@
   <!-- Hero -->
   <div class="hero">
     <div class="hero-content">
-      <img class="hero-tex" src="icon.png" alt="TexPrep RE — Tex the Longhorn" />
-      <h1>Pass Your <span>TX Real Estate</span> Exam on the First Try</h1>
-      <p>TexPrep RE was built specifically for the Texas TREC salesperson exam — not a watered-down national app with TX content tacked on.</p>
-      <div class="hero-btns">
-        <a class="btn-primary" href="https://apps.apple.com/us/app/texprep-re/id6770392741" target="_blank">
-          ⬇ Download on the App Store
-        </a>
-        <a class="btn-secondary" href="quiz.html">🎯 Take a Free Practice Test</a>
+      <div class="hero-text">
+        <h1>Pass Your <span>TX Real Estate</span> Exam on the First Try</h1>
+        <p>TexPrep RE was built specifically for the Texas TREC salesperson exam — not a watered-down national app with TX content tacked on.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="https://apps.apple.com/us/app/texprep-re/id6770392741" target="_blank">
+            ⬇ Download on the App Store
+          </a>
+          <a class="btn-secondary" href="quiz.html">🎯 Take a Free Practice Test</a>
+        </div>
+        <p class="hero-note">Free to start · No credit card required · iOS</p>
       </div>
-      <p class="hero-note">Free to start · No credit card required · iOS</p>
+      <div class="hero-tile"><img src="texprep-re-icon-560.jpg" alt="TexPrep RE app icon – Tex the longhorn studying for the Texas real estate exam" width="280" height="280" /></div>
     </div>
   </div>
 
@@ -1001,36 +1160,79 @@
     <div class="section-label">What's Inside</div>
     <h2>Everything You Need to <span>Crush the TREC Exam</span></h2>
     <p>Built by someone who actually studied the Texas real estate exam — every question and feature is designed around what TREC actually tests.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">📝</div>
-        <div class="feature-title">Topic-by-Topic Quizzes</div>
-        <div class="feature-desc">Drill into any of the 14 TREC exam categories with focused 10-question sessions. Study what you need, skip what you know.</div>
+    <div class="feat-split">
+      <div class="feat-phone-wrap">
+        <div class="feat-phone" data-vig>
+          <div class="feat-ph-top">
+            <h4>Quiz Practice</h4>
+            <small>Contracts &amp; Forms · Question 7 of 10</small>
+          </div>
+          <span class="feat-streak">🔥 3 in a row!</span>
+          <div class="feat-ph-body">
+            <div class="feat-chiprow"><span class="feat-chip">Texas</span></div>
+            <div class="feat-stem">The option period in a TREC contract gives the buyer:</div>
+            <div class="feat-opt" style="--d:1.1s"><em>A</em>The right to renegotiate the price</div>
+            <div class="feat-opt" style="--d:1.2s"><em>B</em>Inspections not otherwise allowed</div>
+            <div class="feat-opt" style="--d:1.3s"><em>C</em>Termination only for specific reasons</div>
+            <div class="feat-opt feat-correct" style="--d:1.4s"><em>D</em>An unrestricted right to terminate</div>
+            <div class="feat-explain"><b>✓ Correct</b><span>The option period is a pure termination right. The buyer can walk for any reason or none, in exchange for the option fee paid to the seller.</span></div>
+          </div>
+          <div class="feat-next">Next Question</div>
+        </div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">🃏</div>
-        <div class="feature-title">Flashcards + SRS</div>
-        <div class="feature-desc">Key terms and definitions with spaced repetition so the vocabulary actually sticks before exam day.</div>
+
+      <ul class="feat-list">
+        <li><div class="feat-badge feat-b1"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 4-4"/></svg></div>
+          <div><div class="feat-title">Topic-by-Topic Quizzes</div><div class="feat-desc">Drill into any of the 14 TREC exam categories with focused 10-question sessions. Study what you need, skip what you know.</div></div></li>
+        <li><div class="feat-badge feat-b2"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></div>
+          <div><div class="feat-title">Flashcards + SRS</div><div class="feat-desc">Key terms and definitions with spaced repetition so the vocabulary actually sticks before exam day.</div></div></li>
+        <li><div class="feat-badge feat-b3"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div><div class="feat-title">Free Texas Real Estate Practice Tests</div><div class="feat-desc">Free Texas real estate practice exams with 70 questions per session. Review every answer with detailed explanations and track your score history over time.</div></div></li>
+        <li><div class="feat-badge feat-b4"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <div><div class="feat-title">Full-Length Timed Practice Exams</div><div class="feat-desc">125 questions, 4-hour timer, real exam conditions. The closest thing to sitting in that testing center.</div></div></li>
+        <li><div class="feat-badge feat-b5"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
+          <div><div class="feat-title">Daily Questions</div><div class="feat-desc">Free users get 5 fresh questions every day to keep the momentum going even after free sessions are used up.</div></div></li>
+        <li><div class="feat-badge feat-b6"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div>
+          <div><div class="feat-title">Personalized Study Plan</div><div class="feat-desc">Set your exam date and get a daily study plan that adapts to your weak areas and counts down to test day.</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Progress phone -->
+  <section id="progress-demo">
+    <div class="prog-split">
+      <div class="prog-copy">
+        <div class="section-label">Track Every Point</div>
+        <h2>Know Where <span>You Stand</span></h2>
+        <p>Every quiz feeds your accuracy by topic, so you can see exactly which parts of the TREC exam are ready and which still need a session. Tex keeps score. You keep climbing.</p>
+        <a class="btn-secondary" href="quiz.html">🎯 Start with a Free Practice Test</a>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">📋</div>
-        <div class="feature-title">Free Texas Real Estate Practice Tests</div>
-        <div class="feature-desc">Free Texas real estate practice exams with 70 questions per session. Review every answer with detailed explanations and track your score history over time.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">⏱️</div>
-        <div class="feature-title">Full-Length Timed Practice Exams</div>
-        <div class="feature-desc">125 questions, 4-hour timer, real exam conditions. The closest thing to sitting in that testing center.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">⭐</div>
-        <div class="feature-title">Daily Questions</div>
-        <div class="feature-desc">Free users get 5 fresh questions every day to keep the momentum going even after free sessions are used up.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📅</div>
-        <div class="feature-title">Personalized Study Plan</div>
-        <div class="feature-desc">Set your exam date and get a daily study plan that adapts to your weak areas and counts down to test day.</div>
+      <div class="prog-wrap">
+        <div class="prog-phone" data-vig="progress">
+          <div class="prog-top">
+            <h4>Progress</h4>
+            <small>Performance overview</small>
+          </div>
+          <span class="prog-pill"><b>9</b>days to exam</span>
+          <div class="prog-body">
+            <div class="acc-card">
+              <div class="acc-label">Overall quiz accuracy</div>
+              <div class="acc-row"><span class="acc-num" data-acc="82">0%</span><span class="acc-sub">41 correct of 50</span></div>
+              <div class="acc-track"><div class="acc-fill"></div><span class="acc-tick"></span></div>
+              <div class="acc-target">▲ 85% target</div>
+            </div>
+            <div class="trow" style="--d:1.9s;--c:#22C55E;--w:90%"><span class="ttile" style="background:#9B6FDB">L</span><div class="tinfo"><div class="ttitle">License Law</div><div class="ttrack"><div class="tfill"></div></div></div><span class="tchip">90%</span></div>
+            <div class="trow" style="--d:2.05s;--c:#22C55E;--w:84%"><span class="ttile" style="background:#3DC8C8">A</span><div class="tinfo"><div class="ttitle">Agency &amp; Brokerage</div><div class="ttrack"><div class="tfill"></div></div></div><span class="tchip">84%</span></div>
+            <div class="trow" style="--d:2.2s;--c:#F59E0B;--w:76%"><span class="ttile" style="background:#5CC94A">C</span><div class="tinfo"><div class="ttitle">Contracts &amp; Forms</div><div class="ttrack"><div class="tfill"></div></div></div><span class="tchip">76%</span></div>
+            <div class="trow" style="--d:2.35s;--c:#F59E0B;--w:68%"><span class="ttile" style="background:#E87840">F</span><div class="tinfo"><div class="ttitle">Finance &amp; Math</div><div class="ttrack"><div class="tfill"></div></div></div><span class="tchip">68%</span></div>
+            <div class="ach-label">Achievements</div>
+            <div class="ach-grid">
+              <div class="ach lit" style="--d:3.15s"><span class="e">🎯</span><span class="t">Sharp Shooter</span><span class="d">10 correct in a row</span><span class="ck">✓</span></div>
+              <div class="ach unlock" style="--d:3.25s"><span class="e">🔥</span><span class="t">On Fire</span><span class="d">7 days in a row</span><span class="ck">✓</span></div>
+              <div class="ach" style="--d:3.35s"><span class="e">🤠</span><span class="t">Lone Star Legend</span><span class="d">30 days in a row</span><span class="ck">✓</span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1279,7 +1481,7 @@
 
   <!-- Tex CTA -->
   <div class="tex-cta">
-    <img src="icon.png" alt="TexPrep RE — Tex the Longhorn" />
+    <img src="texprep-re-icon-560.jpg" alt="TexPrep RE app icon – Tex the longhorn studying for the Texas real estate exam" width="280" height="280" />
     <h2>Tex Believes in You. 🤠</h2>
     <p>Thousands of Texans are studying for the TREC exam right now. Start free today and give yourself the best shot at passing on the first try.</p>
     <a class="btn-primary" href="https://apps.apple.com/us/app/texprep-re/id6770392741" target="_blank">
@@ -1414,5 +1616,65 @@
       timer = setInterval(render, 1000);
     })();
   </script>
+  <script>
+(function(){
+  var phone = document.querySelector('[data-vig]');
+  // watch the phone's AREA (not the phone, which starts hidden and offset) so the entrance reliably fires
+  var area = phone.closest('.feat-phone-wrap') || phone;
+  var playStart = 0;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ playStart = performance.now(); phone.classList.add('is-playing'); area.classList.add('is-playing'); io.unobserve(e.target); } });
+  }, {threshold:.25});
+  io.observe(area);
+  var rows = document.querySelectorAll('.feat-list li');
+  var rio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e, i){
+      if(!e.isIntersecting) return;
+      // rows beside the phone wait for it to land, whichever observer fires first
+      var ar = area.getBoundingClientRect();
+      var phoneInView = ar.bottom > 0 && ar.top < innerHeight;
+      var sincePhone = playStart ? (performance.now() - playStart) : (phoneInView ? 0 : 9999);
+      var wait = Math.max(0, 900 - sincePhone) + i * 150;
+      setTimeout(function(){ e.target.classList.add('visible'); }, wait);
+      rio.unobserve(e.target);
+    });
+  }, {threshold:.15});
+  rows.forEach(function(r){ rio.observe(r); });
+  phone.addEventListener('click', function(){
+    phone.classList.remove('is-playing'); area.classList.remove('is-playing'); void phone.offsetWidth; phone.classList.add('is-playing'); area.classList.add('is-playing');
+  });
+})();
+</script>
+  <script>
+(function(){
+  var phone = document.querySelector('[data-vig="progress"]');
+  if(!phone) return;
+  var area = phone.closest('.prog-wrap');
+  var num = phone.querySelector('[data-acc]');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(){
+    var to = +num.dataset.acc;
+    if(reduce){ num.textContent = to + '%'; num.classList.add('good'); return; }
+    num.textContent = '0%'; num.classList.remove('good');
+    setTimeout(function(){
+      var n = 0, steps = 1100/16;
+      var id = setInterval(function(){
+        n++; var p = Math.min(n/steps, 1); p = 1 - Math.pow(1-p, 3);
+        var v = Math.round(to * p); num.textContent = v + '%';
+        if(v >= 80) num.classList.add('good');
+        if(p >= 1) clearInterval(id);
+      }, 16);
+    }, 1600);
+  }
+  function play(){ phone.classList.add('is-playing'); area.classList.add('is-playing'); countUp(); }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ play(); io.unobserve(e.target); } });
+  }, {threshold:.25});
+  io.observe(area);
+  phone.addEventListener('click', function(){
+    phone.classList.remove('is-playing'); area.classList.remove('is-playing'); void phone.offsetWidth; play();
+  });
+})();
+</script>
 </body>
 </html>
