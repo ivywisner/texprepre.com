@@ -263,6 +263,37 @@
     .next-btn:hover { opacity: 0.88; transform: translateY(-1px); }
     .next-btn.visible { display: block; }
 
+    /* Phones: once an answer is in, the Next button pins to the bottom edge so it
+       is always under the thumb (same move as the apps' Continue panel). A dark
+       fade sits behind it, and the explanation gets room so its last line never
+       hides behind the button. Desktop keeps the in-flow button. */
+    @media (max-width: 640px) {
+      .next-btn.visible {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        z-index: 50;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      }
+      /* The fade lives on the quiz container (a negative-z child of the button
+         would paint over the button's own background). */
+      #quiz:has(.next-btn.visible)::after {
+        content: '';
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(110px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(to top, #0F0C29 45%, rgba(15,12,41,0));
+        z-index: 40;
+        pointer-events: none;
+      }
+      .next-btn.visible:hover { transform: none; }
+      .explanation-box.visible { margin-bottom: 104px; }
+    }
+
     /* ── Results screen ── */
     #results {
       display: none;
@@ -1224,7 +1255,9 @@
     function showResults() {
       document.getElementById('quiz').style.display = 'none';
       document.getElementById('results').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Instant jump: the page height changes in the same frame, and mobile Safari
+      // abandons a smooth scroll mid-flight, leaving phones parked at the bottom.
+      window.scrollTo(0, 0);
       stopCelebration();
 
       const total = questions.length;
