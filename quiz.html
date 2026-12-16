@@ -1183,15 +1183,15 @@
     // Slow feather-fall confetti in the family's topic-palette rainbow.
     // Hierarchy (Ivy's call, July 2026): PASS = endless swim only, calm and
     // screenshot-ready at any moment. PERFECT = starburst + curtain wave +
-    // denser swim + ✨ drift + gold-trim card. No cannon arcs anywhere, no
+    // denser swim + gold-trim card (the ✨ emoji drift was removed Dec 2026: it rendered badly on phones). No cannon arcs anywhere, no
     // mascot emoji in the sky.
     const CONFETTI_COLORS = ['#F0557A', '#B04FD0', '#FFD166', '#5CC94A', '#3D8BFF', '#E87840'];
     const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let swimTimer = null, sparkleTimer = null, countTimer = null;
+    let swimTimer = null, countTimer = null;
 
     function stopCelebration() {
-      [swimTimer, sparkleTimer, countTimer].forEach(t => t && clearInterval(t));
-      swimTimer = sparkleTimer = countTimer = null;
+      [swimTimer, countTimer].forEach(t => t && clearInterval(t));
+      swimTimer = countTimer = null;
       if (typeof confetti !== 'undefined' && confetti.reset) confetti.reset();
     }
 
@@ -1227,19 +1227,6 @@
           disableForReducedMotion: true,
         }), i * 70 + Math.random() * 60);
       }
-    }
-    let sparkleShape = null;
-    function sparkleDrift() {
-      try {
-        if (!sparkleShape) sparkleShape = confetti.shapeFromText({ text: '✨', scalar: 2.4 });
-        confetti({
-          shapes: [sparkleShape], scalar: 2.4, particleCount: 1,
-          startVelocity: 0, gravity: 0.35,
-          drift: (Math.random() - 0.5) * 1.4, ticks: 550,
-          origin: { x: Math.random(), y: -0.05 },
-          disableForReducedMotion: true,
-        });
-      } catch (e) { /* shapeFromText unsupported → skip sparkles, never break results */ }
     }
 
     // Tier titles — an identity to share, not just a fraction (16 questions)
@@ -1332,7 +1319,6 @@
           if (perfect) {
             starburst();
             setTimeout(curtainWave, 700);
-            sparkleTimer = setInterval(sparkleDrift, 1100);
           }
           // The swim — endless; screenshot any moment and there's color in frame
           swimTimer = setInterval(() => swimDrop(perfect ? 3 : 2), 240);
